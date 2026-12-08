@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   SAFECORE design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #091725; /* dark background */
+  --color-navy: #10283f; /* deep navy */
+  --color-deep: #183f5b; /* dark blue */
+  --color-steel: #2586a6; /* steel blue */
+  --color-accent: #58b8d2; /* accent blue */
+  --color-mist: #e5edf1; /* light steel */
+  --color-signal: #f2a541; /* alert / leak highlight (used sparingly) */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-ink font-sans text-white antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-steel);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Small uppercase technical label */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.24em] uppercase;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply inline-block h-px w-8 bg-current opacity-60;
+  }
+
+  .tech-label {
+    @apply text-[10px] font-medium tracking-[0.2em] text-accent/80 uppercase tabular-nums;
+  }
+
+  .display-xl {
+    @apply text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.92] font-extrabold tracking-[-0.035em];
+  }
+
+  .display-lg {
+    @apply text-[clamp(2.25rem,5.4vw,5rem)] leading-[0.98] font-extrabold tracking-[-0.03em];
+  }
+
+  .display-md {
+    @apply text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.05] font-bold tracking-[-0.02em];
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed sm:text-xl;
+  }
+
+  /* Engineering grid backgrounds */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(88 184 210 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(88 184 210 / 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(16 40 63 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 40 63 / 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .hairline {
+    @apply border-white/10;
+  }
+
+  .corner-marks {
+    position: relative;
+  }
+
+  .corner-marks::before,
+  .corner-marks::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--color-accent);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .corner-marks::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .corner-marks::after {
+    right: -1px;
+    bottom: -1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+}
+
+/* Scroll indicator line */
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.animate-scroll-line {
+  animation: scroll-line 2.2s var(--ease-out-expo) infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-line,
+  .animate-spin-slow {
+    animation: none;
+  }
+}
